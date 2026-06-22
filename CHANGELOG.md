@@ -3,6 +3,46 @@
 All notable changes to docs-discipline are recorded here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.9.0] — 2026-06-22
+
+Theme: **don't assume `docs/` is the docs home.** Some projects use `docs/` for
+product assets, a generated site, or build output — not session/governance docs.
+This release teaches `codify` and the review procedure to *notice* when `docs/` is
+spoken for and steer durable docs elsewhere, instead of silently writing into it.
+True to the tool's posture, detection only triggers a **question**, never an action
+— it proposes an alternative home and you pick; nothing is auto-created.
+
+### Added
+- **`docs/`-occupancy check in the A/B gap-fill** (`commands/codify.md` Phase 1).
+  Before proposing an existing `docs/` as the A or B home, codify classifies it: a
+  plain-prose docs dir stays a silent candidate; a `docs/` that is spoken for — a
+  docs-site / build config present (`mkdocs.yml`, `docusaurus.config.*`,
+  `_config.yml`, `book.toml`, `.vitepress/`, …), asset/binary-dominated contents, or
+  used as a build-output / published-site dir — is **not** proposed. Instead it
+  offers an alternative home (recommends `notes/`; also `project-docs/`, `meta/`,
+  `governance/`), **never auto-creates the directory** (it materializes when the
+  first approved artifact is written there), and records the user's pick in the A/B
+  slot. This is the single authoritative description; the review procedure carries a
+  one-line echo.
+
+### Changed
+- **codify Phase 3 handoff default no longer keys off "`docs/` exists."** New
+  precedence: a mapped A-layer location → a known/confirmed docs home (a declared B
+  layer, or a `docs/` confirmed plain) `<home>/handoff/` → else
+  `<repo-root>/.handoff/`. It will not route a handoff into `docs/` merely because
+  the directory exists — only when `docs/` is a confirmed docs home.
+- **review procedure** (`assets/review-procedure.md`): the A/B gap-fill echoes the
+  `docs/`-occupancy skip, and the SSOT B-layer heuristic fallback drops
+  `docs/README.md` when `docs/` is classified occupied (it may be a product README,
+  not a B-layer doc), noting the exclusion in the summary.
+- Version unified to `0.9.0` across `plugin.json`, `marketplace.json`, and both
+  README badges.
+
+### Note
+- `drift-check.sh` is deliberately unchanged — a shell heuristic can't reliably
+  judge "occupied"; precision stays in the LLM-side SSOT scan, which already prefers
+  the declared B-layer set.
+
 ## [0.8.1] — 2026-06-04
 
 Theme: **make the plugin easy to review, trust, and discover** — a docs/metadata

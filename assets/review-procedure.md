@@ -35,6 +35,7 @@ Read the intent hint passed by the caller to infer scope:
     - (1) Fill in CLAUDE.md with these (preferred)
     - (2) Use these for this review only (no write)
     - (3) Skip A/B entirely for this run
+  - When proposing candidates, skip an existing `docs/` that looks occupied (a site/build config, asset-dominated contents, or a build-output dir) and offer an alternative like `notes/` — same check as codify's gap-fill, described authoritatively there.
   - Honor the choice. Do not nag.
 - **Full health (default)**: continue through steps 3–5.
 
@@ -60,7 +61,7 @@ If intent includes SSOT (i.e., full health OR explicit "SSOT only"):
 
 **(a) Determine the B-layer file set:**
 - **Preferred**: parse the "Where this project's B layer lives" section of `CLAUDE.md`. Extract declared file paths / directory patterns. These are the canonical B-layer files for this project.
-- **Fallback** (if B-layer slot is Empty / Suggested / user picked "skip A/B"): use heuristic discovery — root `README.md`, `docs/README.md`, `STATUS.md`, `ROADMAP.md`, any markdown file whose first 50 lines contain "current state" / "snapshot" / "status" / "roadmap". Surface in summary that you fell back to heuristics.
+- **Fallback** (if B-layer slot is Empty / Suggested / user picked "skip A/B"): use heuristic discovery — root `README.md`, `docs/README.md`, `STATUS.md`, `ROADMAP.md`, any markdown file whose first 50 lines contain "current state" / "snapshot" / "status" / "roadmap". Surface in summary that you fell back to heuristics. If `docs/` is classified occupied (per the codify gap-fill occupancy check), drop `docs/README.md` from this set — it may be a product README, not a B-layer doc — and note the exclusion in the summary.
 
 **(b) Cap the scan**: read at most 10 B-layer files. If more are declared, sample representatively and note "scanned N of M B-layer files" in the summary.
 

@@ -5,7 +5,7 @@
 **给你的 AI 项目一份能跨 session 存活的记忆。**
 
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED)
-![Version](https://img.shields.io/badge/version-0.8.1-blue)
+![Version](https://img.shields.io/badge/version-0.9.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![No network](https://img.shields.io/badge/network-none-brightgreen)
 ![Never auto-edits](https://img.shields.io/badge/writes-you%20approve-brightgreen)
