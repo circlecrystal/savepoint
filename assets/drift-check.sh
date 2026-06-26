@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs-discipline drift-check
+# savepoint drift-check
 #
 # Heuristic detection of documentation drift. Reports candidates only — does not auto-fix.
 # Exit codes: 0 = no drift, 1 = drift candidates found, 2 = setup error.
@@ -16,16 +16,16 @@
 # A-layer artifacts (spike reports, ADRs, handoffs) are never flagged as bloat.
 #
 # Usage: drift-check.sh [ROOT_DIR]
-# Env:   DOCS_DISCIPLINE_STALE_DAYS  (default 30)
-#        DOCS_DISCIPLINE_B_MAX_LINES (default 250)  B-layer per-file line budget
-#        DOCS_DISCIPLINE_B_MAX_IMPL  (default 12)   B-layer impl-token budget
+# Env:   SAVEPOINT_STALE_DAYS  (default 30)
+#        SAVEPOINT_B_MAX_LINES (default 250)  B-layer per-file line budget
+#        SAVEPOINT_B_MAX_IMPL  (default 12)   B-layer impl-token budget
 
 set -uo pipefail
 
 ROOT="${1:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
 cd "$ROOT" || { echo "Cannot cd to $ROOT" >&2; exit 2; }
 
-STALE_DAYS="${DOCS_DISCIPLINE_STALE_DAYS:-30}"
+STALE_DAYS="${SAVEPOINT_STALE_DAYS:-30}"
 DRIFT=0
 
 MD=()
@@ -52,7 +52,7 @@ if [ "${#MD[@]}" -eq 0 ]; then
   exit 0
 fi
 
-echo "=== docs-discipline drift-check ==="
+echo "=== savepoint drift-check ==="
 echo "Root:    $ROOT"
 echo "Scanned: ${#MD[@]} markdown files"
 echo ""
@@ -165,8 +165,8 @@ echo ""
 
 # ----- Heuristic 5: B-layer bloat (A/B-aware) -----
 echo "[5/5] B-layer bloat (oversized / implementation-detail leak)"
-B_MAX_LINES="${DOCS_DISCIPLINE_B_MAX_LINES:-250}"
-B_MAX_IMPL="${DOCS_DISCIPLINE_B_MAX_IMPL:-12}"
+B_MAX_LINES="${SAVEPOINT_B_MAX_LINES:-250}"
+B_MAX_IMPL="${SAVEPOINT_B_MAX_IMPL:-12}"
 B_FALLBACK=0
 
 # Discover the B-layer file set. Prefer CLAUDE.md's declaration; else heuristics.

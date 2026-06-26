@@ -1,6 +1,6 @@
 # Doc-health review procedure
 
-> Single source of truth for the doc-health review. Consumed by two callers: the `/docs-discipline:review` shim forwards the user's argument as **intent**, and `/docs-discipline:codify`'s Phase 2 invokes this procedure with intent = *full health*. Do not duplicate these steps elsewhere — read this file.
+> Single source of truth for the doc-health review. Consumed by two callers: the `/savepoint:review` shim forwards the user's argument as **intent**, and `/savepoint:codify`'s Phase 2 invokes this procedure with intent = *full health*. Do not duplicate these steps elsewhere — read this file.
 
 Perform a doc-health review on the current project. This is a doc health checkup — combining A/B state assessment, drift scanning, structural observation, and SSOT consistency check. Honor the **intent** passed by the caller (the `/review` shim forwards the user's argument; codify's Phase 2 passes *full health*). Adapt your behavior to what the intent actually asks for.
 
@@ -20,7 +20,7 @@ Read the intent hint passed by the caller to infer scope:
 
 ### 1. Read CLAUDE.md and assess A/B state
 
-- If `CLAUDE.md` does not exist → say so and continue with heuristic fallback (this review already has B-layer heuristic discovery, see step 5), or suggest the user run `/docs-discipline:codify` to initialize (its Phase 0 self-bootstraps CLAUDE.md). Do **not** require running a separate init step first.
+- If `CLAUDE.md` does not exist → say so and continue with heuristic fallback (this review already has B-layer heuristic discovery, see step 5), or suggest the user run `/savepoint:codify` to initialize (its Phase 0 self-bootstraps CLAUDE.md). Do **not** require running a separate init step first.
 - For each of the two A/B slots (A layer / B layer):
   - **Filled** — real prose outside `<!-- -->` blocks. Authoritative.
   - **Suggested** — setup-generated `Detected candidates` comment (written by codify Phase 0) but no prose. Hypothesis to confirm.
@@ -115,4 +115,4 @@ Mark sections `(skipped)` if intent excluded them. If SSOT fell back to heuristi
 
 ## Relationship to the commands
 
-This procedure is the shared SSOT for two callers: `/docs-discipline:review` (standalone ad-hoc checkup; forwards your argument as intent) and `/docs-discipline:codify` Phase 2 (auto-runs this with intent = full health, skipping the A/B steps Phase 1 already did). It is triage only — surface candidates, never auto-fix.
+This procedure is the shared SSOT for two callers: `/savepoint:review` (standalone ad-hoc checkup; forwards your argument as intent) and `/savepoint:codify` Phase 2 (auto-runs this with intent = full health, skipping the A/B steps Phase 1 already did). It is triage only — surface candidates, never auto-fix.

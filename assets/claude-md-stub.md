@@ -1,9 +1,9 @@
-## docs-discipline
+## savepoint
 
-This project uses [docs-discipline](https://github.com/circlecrystal/docs-discipline).
+This project uses [savepoint](https://github.com/circlecrystal/savepoint).
 
-- At the end of each session, run `/docs-discipline:codify`.
-- For an ad-hoc doc health check, run `/docs-discipline:review`.
+- At the end of each session, run `/savepoint:codify`.
+- For an ad-hoc doc health check, run `/savepoint:review`.
 
 ## Doc layers (A/B)
 
@@ -20,13 +20,13 @@ How A and B *look* in this project — paths, file conventions, naming — is yo
 ### Where this project's A layer lives
 
 <!-- Free-form. Describe where immutable, dated artifacts go in this project.
-     If you leave this empty, /docs-discipline:codify will gently ask on first run. -->
+     If you leave this empty, /savepoint:codify will gently ask on first run. -->
 
 ### Where this project's B layer lives
 
 <!-- Free-form. Describe where the living SSOT lives in this project.
-     If you leave this empty, /docs-discipline:codify will gently ask on first run. -->
+     If you leave this empty, /savepoint:codify will gently ask on first run. -->
 
 ## Project governance
 
-<!-- Any other rules specific to this project. docs-discipline imposes nothing here. -->
+<!-- Any other rules specific to this project. savepoint imposes nothing here. -->

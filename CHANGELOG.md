@@ -1,7 +1,39 @@
 # Changelog
 
-All notable changes to docs-discipline are recorded here. Format loosely follows
+All notable changes to savepoint (formerly docs-discipline) are recorded here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
+
+## [1.0.0] — 2026-06-26
+
+Theme: **renamed `docs-discipline` → `savepoint`.** Same tool, a name that finally
+says what it does — a *savepoint* for your AI coding sessions: press save at the end
+of one, resume exactly where you left off in the next. This is a **breaking** rename:
+the command namespace moves to `/savepoint:*` and the plugin/marketplace identity is
+now `savepoint`. Reinstall from the renamed repo.
+
+### Changed
+- **Command namespace:** `/docs-discipline:codify` → `/savepoint:codify`,
+  `/docs-discipline:review` → `/savepoint:review` (driven by the `name` field in
+  `plugin.json` / `marketplace.json`, now `savepoint`).
+- **Repository:** `circlecrystal/docs-discipline` → `circlecrystal/savepoint`
+  (GitHub redirects the old URL for a while; point your marketplace source at the new
+  slug).
+- **Drift-check env vars** renamed for consistency:
+  `DOCS_DISCIPLINE_STALE_DAYS` → `SAVEPOINT_STALE_DAYS`,
+  `DOCS_DISCIPLINE_B_MAX_LINES` → `SAVEPOINT_B_MAX_LINES`,
+  `DOCS_DISCIPLINE_B_MAX_IMPL` → `SAVEPOINT_B_MAX_IMPL`.
+- **Brand refresh:** animated README banner + social card (`assets/banner.svg`,
+  `assets/social-card.png`), and both READMEs reworked around the save/resume
+  metaphor.
+
+### Note
+- No behavior change to `codify`, `review`, or `drift-check.sh` beyond the env-var
+  renames — this is a rename + rebrand. Historical entries below intentionally keep
+  their original `docs-discipline` references.
+
+### Migration
+- `/plugin marketplace add circlecrystal/savepoint` → `/plugin install savepoint@savepoint`,
+  and remove the old `docs-discipline` plugin + marketplace.
 
 ## [0.9.0] — 2026-06-22
 

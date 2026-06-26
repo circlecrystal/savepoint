@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340"
+     font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" role="img"
+     aria-label="savepoint — press save on your AI coding sessions">
+  <title>savepoint</title>
+  <desc>Press save on your AI coding sessions. One command files findings, checks drift, and hands off the next step.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1117"/>
+      <stop offset="1" stop-color="#11161F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3FB950" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3FB950" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- backdrop -->
+  <rect width="1200" height="340" fill="url(#bg)"/>
+
+  <!-- ============ LEFT: terminal "session" card ============ -->
+  <g>
+    <rect x="48" y="50" width="624" height="240" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+    <circle cx="80" cy="82" r="6" fill="#FF5F56"/>
+    <circle cx="102" cy="82" r="6" fill="#FFBD2E"/>
+    <circle cx="124" cy="82" r="6" fill="#27C93F"/>
+    <text x="152" y="87" font-size="14" fill="#6E7681">session · last week</text>
+    <line x1="48" y1="104" x2="672" y2="104" stroke="#21262D" stroke-width="1"/>
+
+    <!-- prior work (dim) -->
+    <text x="78" y="142" font-size="17" fill="#6E7681">exploring auth flow…</text>
+    <text x="78" y="170" font-size="17" fill="#6E7681">decided: JWT + refresh rotation</text>
+
+    <!-- the hero command -->
+    <text x="78" y="212" font-size="18" fill="#56D4DD" opacity="1">❯ /savepoint:<tspan fill="#E6EDF3">codify</tspan>
+      <animate attributeName="opacity" values="0;1" dur="0.45s" begin="0.5s" fill="freeze"/>
+    </text>
+    <rect x="289" y="198" width="8" height="20" fill="#56D4DD">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" dur="1.1s" begin="0.95s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- save result -->
+    <text x="78" y="252" font-size="16.5" fill="#3FB950" opacity="1">✓ findings filed   ✓ drift clean   → handoff written
+      <animate attributeName="opacity" values="0;1" dur="0.45s" begin="1.7s" fill="freeze"/>
+    </text>
+  </g>
+
+  <!-- ============ RIGHT: save glyph + wordmark ============ -->
+  <g>
+    <!-- pulsing glow -->
+    <circle cx="935" cy="110" r="74" fill="url(#glow)" opacity="0.85">
+      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="2.6s" begin="1.7s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- floppy / save icon (centered at 935,110), gentle save-pulse -->
+    <g transform="translate(935,110)">
+      <animateTransform attributeName="transform" type="scale" values="1;1.09;1" dur="2.6s" begin="1.7s"
+                        repeatCount="indefinite" additive="sum"/>
+      <rect x="-32" y="-32" width="64" height="64" rx="8" fill="#238636"/>
+      <!-- top shutter -->
+      <rect x="-18" y="-32" width="34" height="20" fill="#0D1117"/>
+      <rect x="2" y="-29" width="8" height="14" rx="1.5" fill="#2EA043"/>
+      <!-- label -->
+      <rect x="-22" y="2" width="44" height="26" rx="2.5" fill="#0D1117"/>
+      <!-- saved check -->
+      <path d="M-10,14 l6,6 l11,-13" fill="none" stroke="#3FB950" stroke-width="3.4"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- wordmark -->
+    <text x="935" y="226" text-anchor="middle"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="60" font-weight="800" letter-spacing="-1.5" fill="#E6EDF3">save<tspan fill="#3FB950">point</tspan>
+    </text>
+
+    <!-- tagline -->
+    <text x="935" y="262" text-anchor="middle"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="18" fill="#8B949E">Press save on your AI coding sessions.</text>
+  </g>
+</svg>

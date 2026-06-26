@@ -1,21 +1,21 @@
 ---
-description: Session-end ritual and single entry point. Self-bootstraps docs-discipline setup if missing, codifies this session's findings into the project's A/B doc layers, automatically runs a doc-health review (drift + SSOT), and optionally writes a session-handoff plan — all in one command. A/B-aware; interactive at every decision point.
+description: Session-end ritual and single entry point. Self-bootstraps savepoint setup if missing, codifies this session's findings into the project's A/B doc layers, automatically runs a doc-health review (drift + SSOT), and optionally writes a session-handoff plan — all in one command. A/B-aware; interactive at every decision point.
 ---
 
-You are running the docs-discipline codify ritual at the end of a Claude Code session — the **single entry point** for docs-discipline. It runs phases in order within this one command: **Phase 0** ensures docs-discipline is set up in this project (self-bootstrap, idempotent — absorbs what used to be a separate `/init`); **Phase 1** sediments this session's findings into the project's A/B layer convention; **Phase 2** automatically continues into a doc-health review; **Phase 3** optionally writes a session-handoff plan. Stay interactive — surface decisions to the user at each point; never silently write.
+You are running the savepoint codify ritual at the end of a Claude Code session — the **single entry point** for savepoint. It runs phases in order within this one command: **Phase 0** ensures savepoint is set up in this project (self-bootstrap, idempotent — absorbs what used to be a separate `/init`); **Phase 1** sediments this session's findings into the project's A/B layer convention; **Phase 2** automatically continues into a doc-health review; **Phase 3** optionally writes a session-handoff plan. Stay interactive — surface decisions to the user at each point; never silently write.
 
 ## Phase 0 — Ensure setup (self-bootstrap, idempotent)
 
-Before codifying, make sure docs-discipline is actually set up in this project. This absorbs what used to be a separate `/init` step — codify is now self-bootstrapping. Run this first, every time; it is idempotent and only touches what is missing. Never write silently — leave a receipt (step 0c).
+Before codifying, make sure savepoint is actually set up in this project. This absorbs what used to be a separate `/init` step — codify is now self-bootstrapping. Run this first, every time; it is idempotent and only touches what is missing. Never write silently — leave a receipt (step 0c).
 
 ### 0a. Check setup state
 
 The project is set up when **all three** hold:
 - `CLAUDE.md` exists at the project root, AND
-- it contains the marker line `This project uses [docs-discipline]`, AND
+- it contains the marker line `This project uses [savepoint]`, AND
 - `scripts/drift-check.sh` exists.
 
-If all three are true → say so in **one line** (e.g. "docs-discipline already set up — CLAUDE.md + drift-check.sh present, skipping bootstrap") and proceed to Phase 1. Do not stay completely silent; leave a one-line receipt.
+If all three are true → say so in **one line** (e.g. "savepoint already set up — CLAUDE.md + drift-check.sh present, skipping bootstrap") and proceed to Phase 1. Do not stay completely silent; leave a one-line receipt.
 
 If any is missing → enter bootstrap (0b). Only create / append / copy what is actually missing.
 
@@ -104,15 +104,15 @@ Apply only what the user approves. Be conservative — if uncertain about wordin
 
 ## Phase 2 — Doc-health review (auto-run, interactive)
 
-After Phase 1, **automatically continue** into a doc-health review. Do not ask "want a review?", and do not require the user to invoke `/docs-discipline:review` separately — the review is now a fixed part of this one ritual.
+After Phase 1, **automatically continue** into a doc-health review. Do not ask "want a review?", and do not require the user to invoke `/savepoint:review` separately — the review is now a fixed part of this one ritual.
 
-**Run the review from its single source — do not paste, paraphrase, or reconstruct its steps here.** The review procedure lives in the shared asset `assets/review-procedure.md` (the same file the `/docs-discipline:review` shim reads); follow it live so the two never drift:
+**Run the review from its single source — do not paste, paraphrase, or reconstruct its steps here.** The review procedure lives in the shared asset `assets/review-procedure.md` (the same file the `/savepoint:review` shim reads); follow it live so the two never drift:
 
 1. **Load it via Bash, not by trusting variable expansion in the Read tool.** `${CLAUDE_PLUGIN_ROOT}` is a shell variable; print and read the file through a shell so it expands reliably:
    ```bash
    ls "${CLAUDE_PLUGIN_ROOT}/assets/review-procedure.md" && cat "${CLAUDE_PLUGIN_ROOT}/assets/review-procedure.md"
    ```
-   If `${CLAUDE_PLUGIN_ROOT}` is empty in your shell, locate the installed copy instead (e.g. search the docs-discipline plugin dir under `~/.claude/plugins/` for `assets/review-procedure.md`). Do not proceed from memory — read the actual file.
+   If `${CLAUDE_PLUGIN_ROOT}` is empty in your shell, locate the installed copy instead (e.g. search the savepoint plugin dir under `~/.claude/plugins/` for `assets/review-procedure.md`). Do not proceed from memory — read the actual file.
 2. Perform that file's procedure, but **skip the steps Phase 1 already did**: its `Read CLAUDE.md and assess A/B state`, `Route by intent`, and `Observe project docs structure`. **Resume at `Run drift scan`, then `SSOT consistency scan`, then `Output doc health summary`.** Treat intent as **full health** (run both drift and SSOT).
 3. **Always run this phase**, even if Phase 1 wrote nothing (Skip all / Mark exploratory / a selective apply that wrote nothing). The drift and SSOT scans inspect the project's existing doc corpus — their value does not depend on whether this session produced new findings.
 4. The review is **triage only**: surface drift/SSOT candidates and let the user decide. Do not auto-fix. Do not re-ask the A/B gap-fill here — Phase 1 owns it.
@@ -126,7 +126,7 @@ Some sessions end with "I'll continue this in a fresh session." Offer — once, 
 - Offer this **regardless of whether Phase 1 wrote anything** — a pure-exploration session is often exactly when a handoff is wanted.
 - This is a **distinct, one-shot ask**, separate from Phase 1's A/B gap-fill. Ask once, accept any answer, do not re-ask this session.
 - **If the user accepts:**
-  1. **Ask where to write it.** Propose an adaptive default and let the user confirm or override — docs-discipline imposes no location. Default precedence: (1) if the project's A layer is mapped, offer that location; (2) else if a documentation home is known/confirmed (a declared B layer, or a `docs/` confirmed to be a plain docs dir per Phase 1's occupancy check), use `<that-home>/handoff/handoff-<date>-<slug>.md`; (3) else `<repo-root>/.handoff/handoff-<date>-<slug>.md`. Do **not** route into `docs/` merely because it exists — only when `docs/` is a confirmed docs home. Get `<date>` from `date +%F`.
+  1. **Ask where to write it.** Propose an adaptive default and let the user confirm or override — savepoint imposes no location. Default precedence: (1) if the project's A layer is mapped, offer that location; (2) else if a documentation home is known/confirmed (a declared B layer, or a `docs/` confirmed to be a plain docs dir per Phase 1's occupancy check), use `<that-home>/handoff/handoff-<date>-<slug>.md`; (3) else `<repo-root>/.handoff/handoff-<date>-<slug>.md`. Do **not** route into `docs/` merely because it exists — only when `docs/` is a confirmed docs home. Get `<date>` from `date +%F`.
   2. **Write the handoff** using the template below. Keep it self-contained — the resuming session may start with zero prior context. Reference what Phase 1 codified (link the A/B artifacts) and any open drift/SSOT items Phase 2 surfaced.
   3. **Keep B pointing, not restating.** If Phase 1 also updated a B-layer current-state doc this session, make that B edit *point to this handoff* rather than restate its narrative. The handoff (A) is the narrative's home; B carries the pointer — this is what stops the same session story from being written twice (once in B, once in A).
 - **If the user declines:** write nothing and finish.

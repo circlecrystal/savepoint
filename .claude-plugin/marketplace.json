@@ -1,23 +1,23 @@
 {
-  "name": "docs-discipline",
-  "description": "Single-plugin marketplace hosting docs-discipline.",
+  "name": "savepoint",
+  "description": "Single-plugin marketplace hosting savepoint.",
   "owner": {
     "name": "Wang Heng"
   },
   "plugins": [
     {
-      "name": "docs-discipline",
-      "displayName": "Docs Discipline",
+      "name": "savepoint",
+      "displayName": "Savepoint",
       "source": "./",
-      "description": "Give your AI-coded project a memory that survives across sessions: one end-of-session codify command files findings into durable docs, flags doc drift (SSOT-aware), and hands off to the next session. A/B-layered; never auto-edits your docs.",
-      "version": "0.9.0",
+      "description": "Savepoint gives your AI-coded project a memory that survives across sessions: one end-of-session codify command files findings into durable docs, flags doc drift (SSOT-aware), and hands off a clear next step — so the next session resumes exactly where you left off. A/B-layered; never auto-edits your docs.",
+      "version": "1.0.0",
       "author": {
         "name": "Wang Heng",
         "email": "circlecrystal@gmail.com",
         "url": "https://github.com/circlecrystal"
       },
-      "homepage": "https://github.com/circlecrystal/docs-discipline",
-      "repository": "https://github.com/circlecrystal/docs-discipline",
+      "homepage": "https://github.com/circlecrystal/savepoint",
+      "repository": "https://github.com/circlecrystal/savepoint",
       "license": "MIT",
       "category": "documentation",
       "keywords": [
